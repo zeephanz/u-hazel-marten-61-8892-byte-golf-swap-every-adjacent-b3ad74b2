@@ -1,5 +1,4 @@
-import fs from "node:fs";
-const id = fs.readdirSync("/input")[0];
-const text = fs.readFileSync("/input/" + id, "utf8");
-const out = text.replace(/([^\n])([^\n])/gu, (pair, one, two) => two + one);
-fs.writeFileSync("/output/" + id.slice(0, -3) + ".out", out);
+import{readdirSync,readFileSync,writeFileSync}from"node:fs";
+const file=readdirSync("/input")[0];
+const t=readFileSync("/input/"+file,"utf8");
+writeFileSync("/output/"+file.slice(0,-3)+".out",t.split("\n").map(l=>l.replace(/(.)(.)/gus,"$2$1")).join("\n"));
